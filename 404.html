@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Firas Sawab</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#030308">
+  <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <script type="importmap">
+    { "imports": {
+      "three": "/vendor/three@0.169.0/three.module.min.js",
+      "three/addons/": "/vendor/three@0.169.0/addons/"
+    } }
+  </script>
+  <style>
+    :root { --void: #030308; --lime: #fde725; --ink: #16213a; color-scheme: dark; }
+    html, body { margin: 0; height: 100%; background: var(--void); color: #fff; font: 400 1.0625rem/1.6 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    main { position: relative; min-height: 100%; display: grid; align-content: end; padding: clamp(24px, 6vw, 96px); box-sizing: border-box;
+      background: linear-gradient(transparent 45%, rgba(3,3,8,.75)); }
+    .code { font: 500 13px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .14em; color: #8b93a8; margin: 0 0 18px; }
+    h1 { font: 600 clamp(2.6rem, 7vw, 6rem)/0.98 "Inter Tight", "Inter", sans-serif; letter-spacing: -0.04em; margin: 0 0 20px; }
+    p { margin: 0; }
+    a.pill { display: inline-block; margin-top: 32px; padding: 13px 20px; border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font: 500 .98rem/1 "Inter Tight", sans-serif; transition: background .25s; }
+    a.pill:hover { background: var(--lime); }
+    a.pill:focus-visible { outline: 2.5px solid var(--lime); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <canvas id="bh" aria-hidden="true"></canvas>
+  <main>
+    <p class="code">404</p>
+    <h1>This page fell in.</h1>
+    <div><a class="pill" href="/">Back to the site</a></div>
+  </main>
+  <script type="module">
+    // a slow orbit around the outro's black hole
+    import * as THREE from "three";
+    import { makeRenderer, makePost } from "/js/fx.js";
+    import { BLACK_HOLE } from "/js/blackhole.js";
+
+    const canvas = document.getElementById("bh");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const renderer = makeRenderer(canvas);
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1));
+    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(36, 1, 0.05, 400);
+    const U = {
+      uTime: { value: 0 }, uAspect: { value: 1 }, uFov: { value: Math.tan(THREE.MathUtils.degToRad(22)) },
+      uCam: { value: new THREE.Vector3() }, uRot: { value: new THREE.Matrix3() },
+      uDisk: { value: 1 }, uStars: { value: 1 }, uJitter: { value: new THREE.Vector2() }, uWave: { value: 0 },
+      uStarPos: { value: new THREE.Vector3(300, 0, 0) }, uE1: { value: new THREE.Vector3(1, 0, 0) }, uE2: { value: new THREE.Vector3(0, 0, 1) }, uN: { value: new THREE.Vector3(0, 1, 0) },
+      uPhase: { value: 0 }, uSep: { value: 9 }, uStar: { value: 0 }, uTail: { value: 0 }, uStream: { value: 0 },
+    };
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+      uniforms: U, depthTest: false, depthWrite: false,
+      vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+      fragmentShader: BLACK_HOLE,
+    }));
+    quad.frustumCulled = false;
+    scene.add(quad);
+    const post = makePost(renderer, scene, camera, { strength: 0.7, radius: 0.45, threshold: 0.75 });
+
+    const eye = new THREE.Vector3(), m4 = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0), zero = new THREE.Vector3();
+    function resize() {
+      const w = innerWidth, h = innerHeight;
+      renderer.setSize(w, h, false); post.setSize(w, h);
+      U.uAspect.value = w / h;
+      // tall screens pull back so the shadow still fits across
+      U.uFov.value = Math.tan(THREE.MathUtils.degToRad(22)) * Math.max(1, Math.pow(1.1 / (w / h), 0.8));
+    }
+    function frame(t) {
+      const az = 0.6 + t * 0.05, el = THREE.MathUtils.degToRad(7 + 3 * Math.sin(t * 0.11)), r = 17;
+      eye.set(Math.cos(el) * Math.sin(az) * r, Math.sin(el) * r, Math.cos(el) * Math.cos(az) * r);
+      m4.lookAt(eye, zero, up);
+      U.uRot.value.setFromMatrix4(m4);
+      U.uCam.value.copy(eye);
+      U.uTime.value = t;
+      post.grade.uniforms.uTime.value = t;
+      post.composer.render();
+    }
+    resize();
+    addEventListener("resize", resize);
+    if (still) frame(8);
+    else renderer.setAnimationLoop((now) => frame(now / 1000));
+  </script>
+</body>
+</html>

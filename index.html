@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firas Sawab · AI Engineer</title>
+  <meta name="description" content="Firas Sawab is an AI engineer working across machine learning, deep learning, LLM applications and agentic systems.">
+  <link rel="canonical" href="https://ephab.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ephab.github.io/">
+  <meta property="og:title" content="Firas Sawab · AI Engineer">
+  <meta property="og:description" content="Machine learning, deep learning, LLM applications and agentic systems.">
+  <meta property="og:image" content="https://ephab.github.io/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Firas Sawab, spelled out on a flip-disc panel">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#030308">
+  <script type="application/ld+json">
+    { "@context": "https://schema.org", "@type": "Person", "name": "Firas Sawab", "jobTitle": "AI Engineer",
+      "url": "https://ephab.github.io/", "email": "mailto:FirasSawab@outlook.com",
+      "sameAs": ["https://github.com/Ephab", "https://www.linkedin.com/in/mohamed-firas-sawab-678b50368/"] }
+  </script>
+  <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico?v=2" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="modulepreload" href="vendor/three@0.169.0/three.module.min.js">
+  <script type="importmap">
+    { "imports": {
+      "three": "./vendor/three@0.169.0/three.module.min.js",
+      "three/addons/": "./vendor/three@0.169.0/addons/"
+    } }
+  </script>
+</head>
+<body>
+  <div class="ldr" id="ldr" aria-hidden="true"><div class="ldr-px" id="ldrPx"></div><span class="ldr-n" id="ldrN">000</span></div>
+  <script>
+    // pixel-fill loader: fills left to right with hot cells cooling to paper, holds near the end until the page has loaded
+    (function () {
+      const el = document.getElementById("ldr"), grid = document.getElementById("ldrPx"), num = document.getElementById("ldrN");
+      let done = false, finish;
+      window.loaderDone = new Promise((r) => (finish = r));
+      if (/[?&]noload/.test(location.search) || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.remove(); finish(); return; }
+      const cells = Array.from({ length: 256 }, () => grid.appendChild(document.createElement("i")));
+      const order = cells.map((_, i) => i).sort((a, b) => (a % 32) + Math.random() * 6 - ((b % 32) + Math.random() * 6));
+      addEventListener("load", () => (done = true));
+      let k = 0;
+      const t = setInterval(() => {
+        const cap = done ? 256 : 230;
+        for (let j = 0; j < (done ? 9 : 3) && k < cap; j++, k++) { const c = cells[order[k]]; c.className = "hot"; setTimeout(() => (c.className = "on"), 160); }
+        num.textContent = String(Math.round((k / 256) * 100)).padStart(3, "0");
+        if (k >= 256) { clearInterval(t); setTimeout(() => { el.classList.add("off"); finish(); setTimeout(() => el.remove(), 1100); }, 260); }
+      }, 28);
+    })();
+  </script>
+  <a class="skip" href="#work">Skip to projects</a>
+
+  <header class="bar" id="bar">
+    <a class="wordmark" href="#top">Firas Sawab</a>
+    <span class="bar-progress" id="barProgress" aria-hidden="true"></span>
+  </header>
+
+  <main id="top">
+    <!-- STORY: a particle field that changes form as the intro scrolls -->
+    <section class="story" id="story" aria-label="Introduction">
+      <div class="story-sticky">
+        <canvas id="net3d" aria-hidden="true"></canvas>
+
+        <div class="chapter ch-hero" data-ch="0">
+          <h1 class="hero-name" aria-label="Firas Sawab">
+            <span class="hn-line" aria-hidden="true"><span class="hn-word">Firas</span></span>
+            <span class="hn-line" aria-hidden="true"><span class="hn-word">Sawab</span></span>
+          </h1>
+          <p class="hero-line" data-split>AI Engineer working on Machine Learning, Deep Learning, and Agentic Systems and Engineering.</p>
+          <div class="hero-actions">
+            <a class="pill" href="#work">View work</a>
+            <a class="pill pill-outline" href="https://github.com/Ephab" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="chapter" data-ch="1">
+          <h2 data-split>From model to product.</h2>
+          <p class="ch-body">I’m an AI engineer. I train <mark>deep learning models,</mark> and I build the software and <mark>agents around them</mark> so people can actually use them. I’m finishing my degree in Artificial Intelligence and Computer Science.</p>
+        </div>
+
+        <div class="chapter" data-ch="2">
+          <h2 data-split>Models, retrieval, agents.</h2>
+          <p class="ch-body">I train and evaluate vision and language models in PyTorch, <mark>ground LLMs in private data</mark> with retrieval, and build <mark>tool-using agents</mark> that plan their steps and check in before anything risky.</p>
+          <ul class="chips" aria-label="Tools I use">
+            <li>Python</li><li>PyTorch</li><li>Transformers</li><li>LLMs</li><li>RAG</li><li>Ollama</li>
+            <li>ChromaDB</li><li>OpenCV</li><li>MediaPipe</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li>
+          </ul>
+        </div>
+
+        <div class="chapter" data-ch="3">
+          <h2 data-split>Here’s what I’ve built.</h2>
+        </div>
+        <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+          <span>Scroll</span>
+          <i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS: pick one from the list, the preview follows -->
+    <section class="work" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <div class="work-head">
+          <h2 id="work-h" data-split>Projects</h2>
+          <div class="work-meta">
+            <p class="px-filter" id="pxFilter" hidden><span class="sr">Showing projects built with </span><span class="pf-name"></span><button type="button" class="pf-clear" aria-label="Show all projects">×</button></p>
+            <span class="flap" id="flap"></span>
+          </div>
+        </div>
+        <div class="px">
+          <div class="px-stage" id="pxStage"><div class="px-media"><img src="img/jay.jpg" alt="" ></div><div class="px-media"><video src="img/waypoint.mp4" poster="img/waypoint.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="px-media"><img src="img/movie-orbit.jpg" alt="" loading="lazy"></div><div class="px-media"><img src="img/rag.svg" alt="" loading="lazy"></div><div class="px-media"><video src="img/prompty.mp4" poster="img/prompty.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="px-media"><img src="img/hand-digit.svg" alt="" loading="lazy"></div><div class="px-media"><img src="img/attention.svg" alt="" loading="lazy"></div><div class="px-media"><video src="img/mlp.mp4" poster="img/mlp.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="px-media"><img src="img/function-approximator.svg" alt="" loading="lazy"></div><div class="px-media"><img src="img/textcnn.svg" alt="" loading="lazy"></div><div class="px-media"><img src="img/conv.svg" alt="" loading="lazy"></div></div>
+          <div class="px-list" id="pxList"><article class="px-item" data-tags="Agents|LLMs|MCP|TypeScript|Rust|Tauri">
+      <h3><button type="button" class="px-head" aria-expanded="false" aria-controls="px-body-0" id="px-head-0">
+        <span class="px-title">Jay</span><span class="px-sum">A personal AI agent for your Mac that browses, codes and reports back.</span>
+        <svg class="px-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button></h3>
+      <div class="px-body" id="px-body-0" role="region" aria-labelledby="px-head-0"><div>
+        <div class="px-mobile-media"></div>
+        <p class="px-desc">Tell Jay what you want done and it plans, browses in its own browser, reads and writes files, builds and previews code, and reports back while you watch it work live. A Tauri desktop app with a Rust core and a SolidJS interface, driven by a TypeScript agent that connects to MCP servers, asks before risky actions, runs scheduled routines and takes tasks over Discord.</p>
+        <ul class="tags"><li><button type="button" class="tag" data-tag="Agents">Agents</button></li><li><button type="button" class="tag" data-tag="LLMs">LLMs</button></li><li><button type="button" class="tag" data-tag="MCP">MCP</button></li><li><button type="button" class="tag" data-tag="TypeScript">TypeScript</button></li><li><button type="button" class="tag" data-tag="Rust">Rust</button></li><li><button type="button" class="tag" data-tag="Tauri">Tauri</button></li></ul>
+        
+      </div></div>
+    </article><article class="px-item" data-tags="Agents|LLMs|FastAPI|React|SQLite">
+      <h3><button type="button" class="px-head" aria-expanded="false" aria-controls="px-body-1" id="px-head-1">
+        <span class="px-title">Waypoint</span><span class="px-sum">An AI study coach that maps out each student’s path.</span>
+        <svg class="px-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button></h3>
+      <div class="px-body" id="px-body-1" role="region" aria-labelledby="px-head-1"><div>
+        <div class="px-mobile-media"></div>
+        <p class="px-desc">A student platform built around Hermes, an AI coach that turns a student’s courses, goals and progress into an adaptive learning roadmap, quizzes and slides, and proposes changes for approval instead of doing the work for them. It also covers group projects, career matching and a private inbox sorted by a local email classifier. React and Vite on the front end, FastAPI and SQLite behind it.</p>
+        <ul class="tags"><li><button type="button" class="tag" data-tag="Agents">Agents</button></li><li><button type="button" class="tag" data-tag="LLMs">LLMs</button></li><li><button type="button" class="tag" data-tag="FastAPI">FastAPI</button></li><li><button type="button" class="tag" data-tag="React">React</button></li><li><button type="button" class="tag" data-tag="SQLite">SQLite</button></li></ul>
+        <p class="px-actions">
+          <a class="btn" href="https://github.com/Ephab/Waypoint" target="_blank" rel="noopener"><svg class="ico-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View code<span class="sr"> on GitHub (opens in a new tab)</span></a>
+          
+        </p>
+      </div></div>
+    </article><article class="px-item" data-tags="Embeddings|LLMs|MCP|Python|Flask">
+      <h3><button type="button" class="px-head" aria-expanded="false" aria-controls="px-body-2" id="px-head-2">
+        <span class="px-title">Movie Orbit</span><span class="px-sum">Fly through a 3D map of movies, with an AI assistant on board.</span>
+        <svg class="px-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button></h3>
+      <div class="px-body" id="px-body-2" role="region" aria-labelledby="px-head-2"><div>
+        <div class="px-mobile-media"></div>
+        <p class="px-desc">Thousands of movies are embedded by what they’re about and projected into 3D, so similar films sit close together. Search a title to fly to it and its nearest neighbours, or ask the assistant, a tool-calling chatbot that searches the movie database and the web through MCP servers. Built with a team for a machine learning course.</p>
+        <ul class="tags"><li><button type="button" class="tag" data-tag="Embeddings">Embeddings</button></li><li><button type="button" class="tag" data-tag="LLMs">LLMs</button></li><li><button type="button" class="tag" data-tag="MCP">MCP</button></li><li><button type="button" class="tag" data-tag="Python">Python</button></li><li><button type="button" class="tag" data-tag="Flask">Flask</button></li></ul>
+        <p class="px-actions">
+          <a class="btn" href="https://github.com/rashed-alkhathlan/movie-embeddings-visualizer" target="_blank" rel="noopener"><svg class="ico-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View code<span class="sr"> on GitHub (opens in a new tab)</span></a>
+          
+        </p>
+      </div></div>
+    </article><article class="px-item" data-tags="Python|LLMs|RAG|ChromaDB|Ollama|Sentence Transformers">
+      <h3><button type="button" class="px-head" aria-expanded="false" aria-controls="px-body-3" id="px-head-3">
+        <span class="px-title">RAG AI Assistant</span><span class="px-sum">Chat with your own PDFs, fully offline.</span>
+        <svg class="px-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button></h3>
+      <div class="px-body" id="px-body-3" role="region" aria-labelledby="px-head-3"><div>
+        <div class="px-mobile-media"></div>
+        <p class="px-desc">A local, privacy-first retrieval-augmented generation system. Documents are chunked, embedded with Sentence Transformers and stored in ChromaDB; each question pulls the most relevant passages by semantic search and hands them to a local LLM through Ollama.</p>
+        <ul class="tags"><li><button type="button" class="tag" data-tag="Python">Python</button></li><li><button type="button" class="tag" data-tag="LLMs">LLMs</button></li><li><button type="button" class="tag" data-tag="RAG">RAG</button></li><li><button type="button" class="tag" data-tag="ChromaDB">ChromaDB</button></li><li><button type="button" class="tag" data-tag="Ollama">Ollama</button></li><li><button type="button" class="tag" data-tag="Sentence Transformers">Sentence Transformers</button></li></ul>
+        <p class="px-actions">
+          <a class="btn" href="https://github.com/Ephab/RAG-AI-Assistant" target="_blank" rel="noopener"><svg class="ico-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View code<span class="sr"> on GitHub (opens in a new tab)</span></a>
+          
+        </p>
+      </div></div>
+    </article><article class="px-item" data-tags="Swift|SwiftUI|macOS">
+      <h3><button type="button" class="px-head" aria-expanded="false" aria-controls="px-body-4" id="px-head-4">
+        <span class="px-title">Prompty</span><span class="px-sum">Your best AI prompts, one shortcut away.</span>
+        <svg class="px-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button></h3>
+      <div class="px-body" id="px-body-4" role="region" aria-labelledby="px-head-4"><div>
+        <div class="px-mobile-media"></div>
+        <p class="px-desc">A fast macOS menu-bar app for saving and reusing AI prompts. Press ⌃⌥Space from any app, search and copy. Templates ask you to fill in their blanks and can drop in whatever you last copied. No account, no cloud.</p>
+        <ul class="tags"><li><button type="button" class="tag" data-tag="Swift">Swift</button></li><li><button type="button" class="tag" data-tag="SwiftUI">SwiftUI</button></li><li><button type="button" class="tag" data-tag="macOS">macOS</button></li></ul>
+        <p class="px-actions">
+          <a class="btn" href="https://github.com/Ephab/Prompty" target="_blank" rel="noopener"><svg class="ico-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View code<span class="sr"> on GitHub (opens in a new tab)</span></a>
+          <a class="btn btn-outline" href="https://github.com/Ephab/Prompty/blob/main/docs/demo.mp4" target="_blank" rel="noopener">Watch the demo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr"> (opens in a new tab)</span></a>
+        </p>
+      </div></div>
+    </article><article class="px-item" data-tags="PyTorch|OpenCV|MediaPipe|Computer vision">
+      <h3><button type="button" class="px-head" aria-expanded="false" aria-controls="px-body-5" id="px-head-5">
+        <span class="px-title">Real-time hand digit recognition</span><span class="px-sum">Show 1 to 5 fingers to a webcam and it reads the number.</span>
+        <svg class="px-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button></h3>
+      <div class="px-body" id="px-body-5" role="region" aria-labelledby="px-head-5"><div>
+        <div class="px-mobile-media"></div>
+        <p class="px-desc">MediaPipe extracts 63 hand-landmark coordinates per frame, and a lightweight PyTorch classifier reads them in real time through OpenCV. Includes a data-collection script and a live demo on Hugging Face.</p>
+        <ul class="tags"><li><button type="button" class="tag" data-tag="PyTorch">PyTorch</button></li><li><button type="button" class="tag" data-tag="OpenCV">OpenCV</button></li><li><button type="button" class="tag" data-tag="MediaPipe">MediaPipe</button></li><li><button type="button" class="tag" data-tag="Computer vision">Computer vision</button></li></ul>
+        <p class="px-actions">
+          <a class="btn" href="https://github.com/Ephab/real-time-hand-digit-recognition" target="_blank" rel="noopener"><svg class="ico-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View code<span class="sr"> on GitHub (opens in a new tab)</span></a>
+          <a class="btn btn-outline" href="https://huggingface.co/spaces/Ephab/Hand_Digit_Recognition" target="_blank" rel="noopener">Try the live demo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr"> (opens in a new tab)</span></a>
+        </p>
+      </div></div>
+    </article><article class="px-item" data-tags="PyTorch|Transformers|NLP">
+      <h3><button type="button" class="px-head" aria-expanded="false" aria-controls="px-body-6" id="px-head-6">
+        <span class="px-title">Sentiment analysis with a transformer encoder</span><span class="px-sum">A transformer encoder trained to read the sentiment of text.</span>
+        <svg class="px-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button></h3>
+      <div class="px-body" id="px-body-6" role="region" aria-labelledby="px-head-6"><div>
+        <div class="px-mobile-media"></div>
+        <p class="px-desc">A transformer encoder in PyTorch, with multi-head self-attention and positional encoding, trained for sentiment classification.</p>
+        <ul class="tags"><li><button type="button" class="tag" data-tag="PyTorch">PyTorch</button></li><li><button type="button" class="tag" data-tag="Transformers">Transformers</button></li><li><button type="button" class="tag" data-tag="NLP">NLP</button></li></ul>
+        <p class="px-actions">
+          <a class="btn" href="https://github.com/Ephab/Encoder-sentiment-analysis" target="_blank" rel="noopener"><svg class="ico-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View code<span class="sr"> on GitHub (opens in a new tab)</span></a>
+          
+        </p>
+      </div></div>
+    </article><article class="px-item" data-tags="NumPy|Linear algebra|Calculus">
+      <h3><button type="button" class="px-head" aria-expanded="false" aria-controls="px-body-7" id="px-head-7">
+        <span class="px-title">Neural network in NumPy</span><span class="px-sum">The maths of deep learning, written out by hand.</span>
+        <svg class="px-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button></h3>
+      <div class="px-body" id="px-body-7" role="region" aria-labelledby="px-head-7"><div>
+        <div class="px-mobile-media"></div>
+        <p class="px-desc">Forward pass, loss functions, optimizers and backpropagation implemented directly in NumPy, without an autograd library.</p>
+        <ul class="tags"><li><button type="button" class="tag" data-tag="NumPy">NumPy</button></li><li><button type="button" class="tag" data-tag="Linear algebra">Linear algebra</button></li><li><button type="button" class="tag" data-tag="Calculus">Calculus</button></li></ul>
+        <p class="px-actions">
+          <a class="btn" href="https://github.com/Ephab/Neural-Network-From-Scratch" target="_blank" rel="noopener"><svg class="ico-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View code<span class="sr"> on GitHub (opens in a new tab)</span></a>
+          
+        </p>
+      </div></div>
+    </article><article class="px-item" data-tags="Python|PyTorch|MLP">
+      <h3><button type="button" class="px-head" aria-expanded="false" aria-controls="px-body-8" id="px-head-8">
+        <span class="px-title">Function approximators</span><span class="px-sum">Watch a network learn functions and images, epoch by epoch.</span>
+        <svg class="px-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button></h3>
+      <div class="px-body" id="px-body-8" role="region" aria-labelledby="px-head-8"><div>
+        <div class="px-mobile-media"></div>
+        <p class="px-desc">A multilayer perceptron that learns to map inputs to outputs for mathematical functions and whole images, with a live plot that redraws every epoch.</p>
+        <ul class="tags"><li><button type="button" class="tag" data-tag="Python">Python</button></li><li><button type="button" class="tag" data-tag="PyTorch">PyTorch</button></li><li><button type="button" class="tag" data-tag="MLP">MLP</button></li></ul>
+        <p class="px-actions">
+          <a class="btn" href="https://github.com/Ephab/function-approximators" target="_blank" rel="noopener"><svg class="ico-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View code<span class="sr"> on GitHub (opens in a new tab)</span></a>
+          
+        </p>
+      </div></div>
+    </article><article class="px-item" data-tags="PyTorch|CNN|NLP">
+      <h3><button type="button" class="px-head" aria-expanded="false" aria-controls="px-body-9" id="px-head-9">
+        <span class="px-title">TextCNN</span><span class="px-sum">Convolutions over words instead of pixels.</span>
+        <svg class="px-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button></h3>
+      <div class="px-body" id="px-body-9" role="region" aria-labelledby="px-head-9"><div>
+        <div class="px-mobile-media"></div>
+        <p class="px-desc">A convolutional network for text classification based on the CNN-for-sentence-classification paper, comparing kernel sizes (effectively n-gram widths) and pooling strategies.</p>
+        <ul class="tags"><li><button type="button" class="tag" data-tag="PyTorch">PyTorch</button></li><li><button type="button" class="tag" data-tag="CNN">CNN</button></li><li><button type="button" class="tag" data-tag="NLP">NLP</button></li></ul>
+        <p class="px-actions">
+          <a class="btn" href="https://github.com/Ephab/TextCNN" target="_blank" rel="noopener"><svg class="ico-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View code<span class="sr"> on GitHub (opens in a new tab)</span></a>
+          
+        </p>
+      </div></div>
+    </article><article class="px-item" data-tags="PyTorch|CNN|Computer vision">
+      <h3><button type="button" class="px-head" aria-expanded="false" aria-controls="px-body-10" id="px-head-10">
+        <span class="px-title">CNN architectures</span><span class="px-sum">Classic image-classification networks, compared side by side.</span>
+        <svg class="px-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button></h3>
+      <div class="px-body" id="px-body-10" role="region" aria-labelledby="px-head-10"><div>
+        <div class="px-mobile-media"></div>
+        <p class="px-desc">A collection of convolutional architectures implemented in PyTorch for image-classification experiments, trained and benchmarked under the same setup.</p>
+        <ul class="tags"><li><button type="button" class="tag" data-tag="PyTorch">PyTorch</button></li><li><button type="button" class="tag" data-tag="CNN">CNN</button></li><li><button type="button" class="tag" data-tag="Computer vision">Computer vision</button></li></ul>
+        <p class="px-actions">
+          <a class="btn" href="https://github.com/Ephab/CNN-Architectures" target="_blank" rel="noopener"><svg class="ico-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View code<span class="sr"> on GitHub (opens in a new tab)</span></a>
+          
+        </p>
+      </div></div>
+    </article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="courses" id="courses" aria-labelledby="courses-h">
+      <div class="wrap">
+        <div class="courses-head">
+          <h2 id="courses-h" data-split>Coursework</h2>
+        </div>
+        <div class="course-groups" id="courseGroups">
+    <div class="cg" style="--c:#5b1a78">
+      <h3 class="cg-issuer"><span class="dot"></span>DeepLearning.AI</h3>
+      <ul class="cg-list"><li class="course"><span>Neural Networks and Deep Learning</span></li><li class="course"><span>Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization</span></li><li class="course"><span>Structuring Machine Learning Projects</span></li><li class="course"><span>Convolutional Neural Networks</span></li><li class="course"><span>Sequence Models</span></li></ul>
+    </div>
+    <div class="cg" style="--c:#2ea56c">
+      <h3 class="cg-issuer"><span class="dot"></span>IBM</h3>
+      <ul class="cg-list"><li class="course"><span>Exploratory Data Analysis for Machine Learning</span></li></ul>
+    </div>
+    <div class="cg" style="--c:#2f6fa0">
+      <h3 class="cg-issuer"><span class="dot"></span>University of Michigan</h3>
+      <ul class="cg-list"><li class="course"><span>Applied Machine Learning in Python</span></li><li class="course"><span>Introduction to Data Science in Python</span></li><li class="course"><span>Data Collection and Processing with Python</span></li><li class="course"><span>Python Classes and Inheritance</span></li><li class="course"><span>Python Functions, Files, and Dictionaries</span></li><li class="course"><span>Python Basics</span></li></ul>
+    </div></div>
+      </div>
+    </section>
+
+    <!-- RIDE: an orbit around a black hole as it tears a star apart, ending on the contact details -->
+    <section class="ride" id="ride" aria-label="Contact">
+      <span class="ride-anchor" id="contact" aria-hidden="true"></span>
+      <div class="ride-sticky">
+        <canvas id="rideCanvas" aria-hidden="true"></canvas>
+        <div class="ride-fade" id="rideFade" aria-hidden="true"></div>
+        <button type="button" class="ride-skip" id="rideSkip" hidden>Skip to contact</button>
+        <div class="ride-end" id="rideEnd">
+          <div class="re-wall"><canvas id="contactWall" aria-hidden="true"></canvas></div>
+          <h2 class="sr">Contact</h2>
+          <p class="re-lede">Open to AI engineering roles in machine learning, deep learning, LLM applications and agentic systems.</p>
+          <div class="mail-row">
+            <a class="mail" href="mailto:FirasSawab@outlook.com">FirasSawab@outlook.com</a>
+            <button type="button" class="pill magnetic" id="copyBtn">Copy email</button>
+            <span class="copy-status" id="copyStatus" role="status"></span>
+          </div>
+          <ul class="elsewhere">
+            <li><a href="https://github.com/Ephab" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/mohamed-firas-sawab-678b50368/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-id">
+        <p class="foot-name">Firas Sawab</p>
+        <p>AI engineer.</p>
+      </div>
+      <nav aria-label="Footer sections">
+        <p class="foot-h">Sections</p>
+        <a href="#work">Projects</a>
+        <a href="#courses">Coursework</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <nav aria-label="Profiles">
+        <p class="foot-h">Elsewhere</p>
+        <a href="https://github.com/Ephab" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/mohamed-firas-sawab-678b50368/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:FirasSawab@outlook.com">Email</a>
+      </nav>
+    </div>
+    <div class="wrap foot-base">
+      <p>© 2026 Firas Sawab</p>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap@3.12.5/gsap.min.js"></script>
+  <script src="vendor/gsap@3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/hero.js"></script>
+  <script type="module" src="js/ride.js"></script>
+  <script type="module" src="js/extras.js"></script>
+</body>
+</html>
